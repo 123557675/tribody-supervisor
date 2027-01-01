@@ -1,0 +1,100 @@
+.pairPage{margin:0;display:grid;place-items:center;min-height:100dvh;color:#f0f6ff;background:radial-gradient(ellipse at 55% 12%,#17294b,#070c16 75%);font:15px/1.65 system-ui,sans-serif}
+.pairPage main{width:min(84vw,360px);padding:28px 0}
+.pairPage img{display:block;border-radius:23px;margin-bottom:22px}
+.pairPage small{letter-spacing:2px;color:#59d7c2;font:bold 11px monospace}
+.pairPage h1{font-size:26px;line-height:1.4;margin:10px 0}
+.pairPage p{color:#acbbd2;font-size:14px}
+.pairPage form{margin:26px 0}
+.pairPage input,.pairPage button{width:100%;border-radius:12px;border:1px solid #385078;box-sizing:border-box;padding:14px;margin-top:10px;background:#0f192b;color:white}
+.pairPage input{text-align:center;letter-spacing:6px;font:24px monospace}
+.pairPage button{background:linear-gradient(115deg,#62afff,#39dcb2);color:#07172b;font-weight:800;font-size:16px;border:none}
+.pairPage #msg{color:#ffbc80}
+#phonePanel{width:min(530px,94vw);padding:0;max-height:90dvh;overflow:auto;border:1px solid var(--border-strong);background:var(--surface);border-radius:18px;color:var(--text)}
+#phonePanel::backdrop{background:#020612c9;backdrop-filter:blur(6px)}
+#phonePanel [hidden],.paired #addLib,.paired #removeLib,.paired #saveRulesBtn,.paired #orbitDemoBtn,.paired #modeToggleBtn{display:none!important}
+#phonePanel .modal-head{position:sticky;top:0;background:var(--surface);z-index:2}
+#phoneBody{padding:16px 20px 20px;font-size:13px;line-height:1.65}
+#phoneBody p{color:#aebdd4;margin:10px 0}
+#phoneBody a,#phoneBody #phoneURL{color:#70bdff;overflow-wrap:anywhere}
+#phoneBody #tsLogin:not([hidden]){display:block;background:#19314c;border:1px solid #2e6a98;border-radius:9px;padding:12px;font-weight:700}
+.phoneTabs{display:flex;gap:5px;background:#080f1d;padding:4px;border-radius:12px}
+.phoneTabs button{flex:1;color:var(--dim);border:none;cursor:pointer;background:none;border-radius:9px;padding:10px 4px;font-size:12.5px;white-space:nowrap}
+.phoneTabs .current{color:var(--text);background:#213555}
+.phoneControls,.phoneConnect{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:14px 0}
+.phoneConnect{display:grid;grid-template-columns:164px minmax(0,1fr);gap:20px;border-block:1px solid var(--border);padding:16px 0}
+#phoneQR{border-radius:10px}
+#pairDigits{font:700 22px var(--mono);color:var(--codex);letter-spacing:3px}
+#expiry,#phoneBody .phoneTip,#phoneBody #fp{font-size:11.5px;color:#97aac7;overflow-wrap:anywhere}
+#netSelect{background:var(--surface-2);color:white;border:1px solid var(--border);border-radius:8px;padding:9px;width:100%}
+#remoteStatus{color:var(--gemini)}
+#canvasWrap{touch-action:none}
+#lanBadge{cursor:pointer}
+@media(max-width:760px){
+ html{overflow-x:hidden;-webkit-text-size-adjust:100%}
+ .shell{padding:calc(9px + env(safe-area-inset-top)) 10px calc(22px + env(safe-area-inset-bottom));gap:10px}
+ .shell>*{min-width:0}
+ .header{padding:9px 10px;gap:7px;flex-wrap:nowrap}
+ .title-wrap h1{font-size:15px;white-space:nowrap}
+ .header-left,.header-right{gap:6px;flex-wrap:nowrap}
+ .subtitle,.sync-stamp,#lanStatusLabel,#langToggleBtn,#modeToggleBtn,.orbit-sub,.orbit-legend,.orbit-hint{display:none}
+ .lan-pill{font-size:11px;padding:7px 8px;min-height:35px}
+ .header .btn-primary{font-size:12px;padding:9px 11px;min-height:37px;white-space:nowrap}
+ .header .btn-icon{width:35px;height:36px}
+ .header{order:0}
+ .orbit-panel{order:1;padding:10px 9px 8px}
+ .gauge-grid{order:2;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .bottom-grid,.drawer-card{order:3}
+ .orbit-header{gap:6px;margin-bottom:7px;flex-wrap:wrap}
+ .orbit-title{font-size:12px;margin-right:0}
+ .orbit-controls{gap:5px}
+ .ctrl-pill{font-size:11px;padding:7px 9px;min-height:34px}
+ #orbitDemoBtn{display:none}
+ .orbit-header>div:first-child{display:flex;flex-direction:column;gap:5px}
+ .workBadge{font-size:10px;padding:0;margin:0;border:none}
+ .canvas-wrap{height:clamp(210px,65vw,300px)}
+ .canvas-wrap:after{content:"单指旋转 · 双指缩放 · 双击复位";font-size:10px;position:absolute;bottom:7px;inset-inline:0;text-align:center;color:#8fa2bf;pointer-events:none}
+ .gauge-card{flex-direction:column;align-items:flex-start;padding:11px 9px;gap:8px;border-radius:13px}
+ .gauge-ring-wrap,.gauge-svg{width:60px;height:60px}
+ .gauge-ring-wrap{margin:auto}
+ .gauge-info{width:100%;gap:5px;min-width:0}
+ .gauge-num{font-size:14px}
+ .gauge-cap{font-size:8px}
+ .model-name{font-size:14px}
+ .model-row{gap:5px}
+ .role-chip{font-size:10px;padding:2px 4px}
+ .model-meta,.model-stats,.assignmentLine{font:10.5px/1.45 system-ui,sans-serif;overflow-wrap:anywhere}
+ .assignmentLine{gap:4px}
+ .model-stats .cli-dot{display:none}
+ .quotaRow{font-size:11px;grid-template-columns:1fr auto;gap:1px}
+ .quotaRow span:last-child{font-size:10px;color:#8397b6;text-align:left;grid-column:1/-1}
+ .quotaRow b{font-size:12px}
+ .quotaList{gap:5px}
+ #cardClaude{grid-column:1/-1;padding:8px 11px}
+ #cardClaude .gauge-ring-wrap{display:none}
+ #cardClaude .gauge-info{display:flex;flex-wrap:wrap;flex-direction:row;align-items:center;justify-content:space-between}
+ #cardClaude .model-name{font-size:12px}
+ #cardClaude .gates-strip{margin:0}
+ #assignBtn{min-height:36px}
+ .bottom-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+ .panel-card{padding:12px 10px}
+ .q-actions{flex-wrap:wrap}
+ .act-btn,.f-btn,.r-link,.btn-ghost,.btn-primary,.d-tab,.btn-icon{min-height:36px;touch-action:manipulation}
+ .f-btn{font-size:11px;padding:5px 7px}
+ .drawer-tabs{overflow:auto}
+ .d-tab{white-space:nowrap}
+ .modal-backdrop{align-items:flex-end;padding:0}
+ .modal,.modal.research-modal{display:flex;flex-direction:column;border-radius:18px 18px 0 0;max-height:94dvh}
+ .modal .modal-body,.research-modal .modal-body{max-height:none;flex:1;min-height:0;overscroll-behavior:contain}
+ .modal-foot{padding:9px 11px calc(10px + env(safe-area-inset-bottom));flex-wrap:wrap}
+ .modal-head{padding:9px 12px}
+ .modal-foot .btn-primary,.modal-foot .btn-ghost{min-height:40px}
+ .field input,.field select,.field textarea,.r-inline input,.r-inline select,.r-range input,#sheet{font-size:14px;min-height:39px}
+ .research-modal .r-inline input,.research-modal .r-inline select,.r-range input{min-width:0}
+ #paperList{max-height:185px}
+ #paperList label{min-height:36px}
+ .task-queue,.dispatch-log{max-height:52dvh}
+ .phoneConnect{grid-template-columns:1fr;justify-items:center;text-align:center}
+ #phoneBody{padding:13px}
+ .phoneControls button{min-height:40px}
+}
+@media(max-width:355px){#assignSummary{display:none}.lan-dot{display:none}.header{padding:6px}.shell{padding-inline:6px}.gauge-card{padding:9px 6px}.gauge-info .model-meta{font-size:10px}}

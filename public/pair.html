@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e1a"><title>配对 · 三体监工台</title>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon-192.png"><link rel="stylesheet" href="/mobile.css">
+</head><body class="pairPage"><main>
+<img src="/icon-192.png" width="88" height="88" alt="">
+<small>TRI-BODY SUPERVISOR</small>
+<h1>连接三体监工台</h1>
+<p>在电脑左上角打开「手机连接」，为本次连接生成 8 位配对码。</p>
+<form id="pairForm"><label>一次性配对码<input id="pin" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" pattern="[0-9]{8}" required placeholder="00000000"></label>
+<button type="submit">配对并进入</button><p role="status" id="msg"></p></form>
+<p>仅在自己的手机上配对。固定公网授权最长 7 天，临时入口最长 24 小时，电脑端可随时撤销。</p>
+</main><script src="/pair.js"></script></body></html>

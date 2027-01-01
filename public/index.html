@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080e1a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icon-192.png" />
+  <title>三体监工台 · Tri-Body Supervisor</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="research.css" />
+  <link rel="stylesheet" href="mobile.css" />
+</head>
+<body>
+  <div class="shell">
+    <!-- Top Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="title-wrap">
+          <h1 data-i18n="appTitle">监工台</h1>
+          <span class="subtitle">THREE-BODY WORKFLOW · CODEX 6.3</span>
+        </div>
+        <button id="lanBadge" class="lan-pill" title="查看本机环境">
+          <span class="lan-dot"></span>
+          <span id="lanIpText">127.0.0.1:8770</span>
+          <span class="lan-label" id="lanStatusLabel">本机访问</span>
+        </button>
+      </div>
+
+      <div class="header-right">
+        <button id="newTaskBtn" class="btn-primary">+ <span data-i18n="newTask">新建任务</span></button>
+        <button id="modeToggleBtn" class="btn-ghost" title="切换演示/真实 CLI 模式">
+          <span id="modeText">演示模式</span>
+        </button>
+        <button id="langToggleBtn" class="btn-ghost">中文 | EN</button>
+        <button id="refreshBtn" class="btn-icon" title="刷新环境与同步">↻</button>
+        <span class="sync-stamp" id="syncStamp">Synced --:--:--</span>
+      </div>
+    </header>
+
+    <!-- Model Status / Quota Gauge Row -->
+    <section class="gauge-grid">
+      <!-- Gemini Hub -->
+      <article class="gauge-card gemini-card" id="cardGemini">
+        <div class="gauge-ring-wrap">
+          <svg class="gauge-svg" viewBox="0 0 88 88">
+            <circle class="gauge-track" cx="44" cy="44" r="36"></circle>
+            <circle id="ringGemini" class="gauge-val gemini-stroke" cx="44" cy="44" r="36"></circle>
+          </svg>
+          <div class="gauge-center">
+            <span id="pctGemini" class="gauge-num">未知</span>
+            <span class="gauge-cap" data-i18n="remaining">余量</span>
+          </div>
+        </div>
+        <div class="gauge-info">
+          <div class="model-row">
+            <span class="model-name">Gemini</span>
+            <span class="role-chip gemini" data-i18n="roleHub">协调派工</span>
+          </div>
+          <div class="model-meta">Antigravity · Gemini 4 Neon</div>
+          <div class="model-stats">
+            <span id="geminiStat">同步中</span>
+            <span class="cli-dot" id="cliDotGemini">未安装</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Codex Exec (6.3 Ready) -->
+      <article class="gauge-card codex-card" id="cardCodex">
+        <div class="gauge-ring-wrap">
+          <svg class="gauge-svg" viewBox="0 0 88 88">
+            <circle class="gauge-track" cx="44" cy="44" r="36"></circle>
+            <circle id="ringCodex" class="gauge-val codex-stroke" cx="44" cy="44" r="36"></circle>
+          </svg>
+          <div class="gauge-center">
+            <span id="pctCodex" class="gauge-num">未知</span>
+            <span class="gauge-cap">额度</span>
+          </div>
+        </div>
+        <div class="gauge-info">
+          <div class="model-row">
+            <span class="model-name">Codex</span>
+            <span class="role-chip codex" data-i18n="roleExec">执行交付</span>
+            <button id="persistToggle" class="persist-btn active" title="Codex 6.3 持续模式 (∞)：长时自主迭代并支持途中插话">∞</button>
+          </div>
+          <div class="codex-tier-row">
+            <button class="tier-btn active" data-tier="gpt-6.3-astra">6.3 Astra</button>
+            <button class="tier-btn" data-tier="gpt-6.2-sol">6.2 Sol</button>
+            <span class="tier-hint">速度 +25% · 原生音视频</span>
+          </div>
+          <div class="model-stats">
+            <span id="codexStat">同步中</span>
+            <span class="cli-dot" id="cliDotCodex">未安装</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Claude 3 Gates -->
+      <article class="gauge-card claude-card" id="cardClaude">
+        <div class="gauge-ring-wrap">
+          <svg class="gauge-svg" viewBox="0 0 88 88">
+            <circle class="gauge-track" cx="44" cy="44" r="36"></circle>
+            <circle id="ringClaude" class="gauge-val claude-stroke" cx="44" cy="44" r="36"></circle>
+          </svg>
+          <div class="gauge-center">
+            <span id="pctClaude" class="gauge-num">未知</span>
+            <span class="gauge-cap" id="claudeStateCap">休眠省额</span>
+          </div>
+        </div>
+        <div class="gauge-info">
+          <div class="model-row">
+            <span class="model-name">Claude</span>
+            <span class="role-chip claude" data-i18n="roleGate">按需顾问 · 3 Gates</span>
+          </div>
+          <div class="token-meter" id="claudeTokenMeter" title="稀缺额度能量槽（平时休眠尽量不动）"></div>
+          <div class="gates-strip">
+            <button class="gate-chip" data-gate="01" title="点击演示唤醒 Gate 01 审美定调">01 审美定调</button>
+            <button class="gate-chip" data-gate="02" title="点击演示唤醒 Gate 02 攻克难题">02 攻克难题</button>
+            <button class="gate-chip" data-gate="03" title="点击演示唤醒 Gate 03 监管审查">03 监管审查</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3D Collaboration Orbit Canvas -->
+    <section class="orbit-panel">
+      <div class="orbit-header">
+        <div>
+          <span class="orbit-title">Collaboration orbit</span>
+          <span class="orbit-sub" data-i18n="orbitSub">Gemini ⇄ Codex 高频协作；仅触发 3 道关卡时唤醒 Claude 橙色光流</span>
+        </div>
+        <div class="orbit-controls">
+          <button id="orbitResetBtn" class="ctrl-pill" data-i18n="resetView">重置视角</button>
+          <button id="orbitPauseBtn" class="ctrl-pill" data-i18n="pauseMotion">暂停运动</button>
+          <button id="orbitDemoBtn" class="ctrl-pill primary" data-i18n="runDemo">Demo 演示</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="orbitCanvas"></canvas>
+        <div class="orbit-legend">
+          <span><i class="lg-dot gemini"></i> Gemini · 协调派工</span>
+          <span><i class="lg-dot codex"></i> Codex · 并行执行 (<span id="legendCodexTier">6.3 Astra</span> <span id="legendPersist">∞</span>)</span>
+          <span><i class="lg-dot claude"></i> Claude · 3 Gates 按需唤醒</span>
+        </div>
+        <div class="orbit-hint" data-i18n="orbitHint">单指/鼠标拖拽旋转 · 滚轮缩放 · 双击复位</div>
+      </div>
+    </section>
+
+    <!-- Queue + Dispatch Log Grid -->
+    <section class="bottom-grid">
+      <!-- Task Queue Panel -->
+      <article class="panel-card">
+        <div class="panel-head">
+          <h2 data-i18n="queueTitle">进行中与派工队列</h2>
+          <div class="filter-bar" id="filterBar">
+            <button class="f-btn active" data-filter="all">全部 <em id="cntAll">0</em></button>
+            <button class="f-btn" data-filter="running">运行中 <em id="cntRun">0</em></button>
+            <button class="f-btn" data-filter="stuck">卡住 <em id="cntStuck">0</em></button>
+            <button class="f-btn" data-filter="review">待拍板 <em id="cntReview">0</em></button>
+            <button class="f-btn" data-filter="done">已完成 <em id="cntDone">0</em></button>
+          </div>
+        </div>
+        <div id="taskQueue" class="task-queue"></div>
+      </article>
+
+      <!-- Dispatch Log -->
+      <article class="panel-card">
+        <div class="panel-head">
+          <h2 data-i18n="dispatchTitle">Dispatch log</h2>
+          <span class="mini-note" id="dispatchCount">0 条记录</span>
+        </div>
+        <div id="dispatchLog" class="dispatch-log"></div>
+      </article>
+    </section>
+
+    <!-- Rules & Local CLI Drawer -->
+    <section class="panel-card drawer-card">
+      <div class="drawer-tabs">
+        <button class="d-tab active" data-dtab="rules">派活规则 (.agents.md)</button>
+        <button class="d-tab" data-dtab="env">本机环境</button>
+        <button class="d-tab" data-dtab="codex63">流程与限制</button>
+      </div>
+
+      <div class="d-panel active" id="dtab-rules">
+        <div class="rules-tip">
+          <strong>视频核心提醒：</strong>不要直接照搬别人的派活规则——先分别和你的 Gemini / Codex / Claude 聊聊各自优势和额度，再微调这份 <code>.agents.md</code>。
+        </div>
+        <textarea id="rulesEditor" class="rules-editor" spellcheck="false"></textarea>
+        <div class="rules-actions">
+          <span id="rulesSavedHint" class="mini-note"></span>
+          <button id="saveRulesBtn" class="btn-primary small">保存规则到本地 agents.rules.md</button>
+        </div>
+      </div>
+
+      <div class="d-panel" id="dtab-env">
+        <div class="env-split">
+          <div>
+            <h3>本机工具真实扫描状态</h3>
+            <div id="envList" class="env-list"></div>
+          </div>
+          <div>
+            <h3>连接说明</h3><p class="mini-note">手机请从电脑左上角“手机连接”配对。检测到程序仅代表文件存在。执行前检查 ChatGPT 登录及 Gemini 会员额度。</p></div></div></div><div class="d-panel" id="dtab-codex63"><p>新建任务时选择项目，勾选资料，点击“提取到预览”。核对文字后选择模板、轮数和导出格式。只有模型明确要求返修才会再次写作和审核。最终由人决定，导出文件在项目 data/exports 文件夹。演示与真实队列互相独立，切换页面不会停止后台任务。</p></div></section>
+  </div>
+
+  <!-- New Task Modal -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>新建三体派工任务</h3>
+        <button id="closeModalBtn" class="btn-icon">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>任务标题（由 Gemini 翻译后派发给 Codex）</span>
+          <input id="newTitle" type="text" placeholder="例如：排查列表滚动卡顿并优化虚拟列表" />
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Codex 模型档位</span>
+            <select id="newCodexTier">
+              <option value="gpt-6.2-sol">gpt-6.2-sol（日常省额）</option>
+              <option value="gpt-6.3-astra" selected>gpt-6.3-astra（旗舰攻坚 · 3x额度）</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>挂载音视频输入（6.3 Astra 原生）</span>
+            <select id="newMedia">
+              <option value="">无附件</option>
+              <option value="bug-repro-voice.mp4">bug-repro-voice.mp4（录屏+语音）</option>
+              <option value="ui-jitter-clip.mov">ui-jitter-clip.mov（UI 卡顿视频）</option>
+            </select>
+          </label>
+        </div>
+        <label class="field-check">
+          <input id="newPersist" type="checkbox" checked />
+          <span>开启持续模式（∞ Persistent Mode，支持运行途中插话补充约束）</span>
+        </label>
+        <label class="field">
+          <span>预设唤醒 Claude 关卡（按需勾选，平时不占额度）</span>
+          <div class="gate-checks">
+            <label><input type="checkbox" value="01" class="new-gate" /> 01 审美定调</label>
+            <label><input type="checkbox" value="02" class="new-gate" /> 02 攻克难题</label>
+            <label><input type="checkbox" value="03" class="new-gate" checked /> 03 监管审查</label>
+          </div>
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button id="cancelModalBtn" class="btn-ghost">取消</button>
+        <button id="submitTaskBtn" class="btn-primary">派发给 Codex 执行</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mid-run Steer Modal (Codex 6.3 Persistent Mode) -->
+  <div id="steerBackdrop" class="modal-backdrop hidden">
+    <div class="modal small">
+      <div class="modal-head">
+        <h3>∞ 途中插话补充约束（Codex 6.3）</h3>
+        <button id="closeSteerBtn" class="btn-icon">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="mini-note" id="steerTargetInfo"></p>
+        <label class="field">
+          <span>新增约束 / 反馈（不丢失原目标，直接注入当前 Session）</span>
+          <textarea id="steerInput" rows="3" placeholder="例如：保留现有接口字段名不变，顺便加上空列表占位态和超时重试测试"></textarea>
+        </label>
+      </div>
+      <div class="modal-foot">
+        <button id="cancelSteerBtn" class="btn-ghost">取消</button>
+        <button id="submitSteerBtn" class="btn-primary">注入到运行中任务</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="mobile.js"></script>
+  <script src="meters.js"></script>
+  <script src="preferences.js"></script>
+  <script src="task-route.js"></script>
+  <script src="research.js"></script>
+  <script src="live.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

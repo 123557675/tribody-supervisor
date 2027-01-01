@@ -1,0 +1,19 @@
+# 运行数据与缓存
+data/
+work/
+__pycache__/
+*.pyc
+*.log
+
+# 预编译二进制（只保留 bin/README.md；请按说明自行构建或下载）
+bin/*
+!bin/README.md
+
+# 本地配置与密钥（不要提交）
+config.json
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
